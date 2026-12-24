@@ -1,4 +1,4 @@
-package dev.personal.glucoseglance
+package dev.personal.glucoglance
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers

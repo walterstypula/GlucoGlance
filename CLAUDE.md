@@ -1,4 +1,4 @@
-# Glucose Glance: project notes
+# GlucoGlance: project notes
 
 Wear OS app for the owner's Pixel Watch 5. Shows the latest Dexcom reading, trend arrow
 and age as a watch-face complication. Personal use, sideloaded from Android Studio.
@@ -9,6 +9,8 @@ See README.md for setup steps.
 - Builds in Android Studio on Windows and runs on the watch. The owner reports it works.
 - Region and units: US, mg/dL. The owner is new to Android Studio: give click-by-click steps.
 - Not measured yet: battery use, and how much Wear OS delays updates overnight.
+- Renamed from Glucose Glance on 24 December 2026, including the application ID. The watch treats it
+  as a new app: sign in again, add the complication again, and uninstall the old one.
 - The graph and direction words (added 24 December 2026) were checked in an emulator at watch
   size with a mock server, not yet on the watch or with real Dexcom data.
 - Automated tests are not in the project. The Share client was tested during
@@ -20,7 +22,7 @@ See README.md for setup steps.
 
 ## How it works
 
-Code is in `app/src/main/kotlin/dev/personal/glucoseglance/`.
+Code is in `app/src/main/kotlin/dev/personal/glucoglance/`.
 
 | File | Job |
 |---|---|

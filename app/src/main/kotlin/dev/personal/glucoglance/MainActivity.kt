@@ -1,4 +1,4 @@
-package dev.personal.glucoseglance
+package dev.personal.glucoglance
 
 import android.app.Activity
 import android.graphics.Color

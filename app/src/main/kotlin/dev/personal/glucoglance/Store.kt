@@ -1,4 +1,4 @@
-package dev.personal.glucoseglance
+package dev.personal.glucoglance
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
@@ -87,7 +87,7 @@ class Store(context: Context) {
     private companion object {
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val IV_BYTES = 12
-        const val KEY_NAME = "glucose_glance"
+        const val KEY_NAME = "gluco_glance"
 
         @Synchronized
         fun secretKey(): SecretKey {

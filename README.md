@@ -1,4 +1,4 @@
-# Glucose Glance
+# GlucoGlance
 
 Shows your latest Dexcom reading, trend arrow and its age on a Pixel Watch watch face.
 
@@ -14,7 +14,7 @@ any treatment decision. This app has no alarms.
 ## 1. Open the project
 
 1. Unzip the folder somewhere permanent.
-2. In Android Studio choose **Open** and pick the `GlucoseGlance` folder.
+2. In Android Studio choose **Open** and pick the `GlucoGlance` folder.
 3. Wait for "Gradle sync" to finish. The first run downloads a lot. If it offers to
    install a missing SDK, accept.
 
@@ -45,7 +45,7 @@ If the watch doesn't appear, use the Terminal in Android Studio. `adb` is in the
 
 1. Touch and hold the watch face, tap the edit (pencil) button, and swipe to the
    complications.
-2. Tap a slot and choose **Glucose Glance > Glucose**.
+2. Tap a slot and choose **GlucoGlance > Glucose**.
 
 Not every slot accepts it. Try another slot, or a face with larger ones.
 When it works, turn Wireless debugging off: it saves battery and is safer.

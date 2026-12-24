@@ -1,4 +1,4 @@
-package dev.personal.glucoseglance
+package dev.personal.glucoglance
 
 /** A past value on the graph. */
 data class GraphPoint(val timeMs: Long, val mgDl: Int)

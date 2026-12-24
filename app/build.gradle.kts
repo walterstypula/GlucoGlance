@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.personal.glucoseglance"
+    namespace = "dev.personal.glucoglance"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.personal.glucoseglance"
+        applicationId = "dev.personal.glucoglance"
         minSdk = 33
         targetSdk = 35
         versionCode = 1

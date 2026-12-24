@@ -1,4 +1,4 @@
-package dev.personal.glucoseglance
+package dev.personal.glucoglance
 
 import org.json.JSONArray
 import org.json.JSONException

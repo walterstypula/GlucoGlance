@@ -1,0 +1,56 @@
+# Glucose Glance: project notes
+
+Wear OS app for the owner's Pixel Watch 5. Shows the latest Dexcom reading, trend arrow
+and age as a watch-face complication. Personal use, sideloaded from Android Studio.
+See README.md for setup steps.
+
+## Status (24 December 2026)
+
+- Builds in Android Studio on Windows and runs on the watch. The owner reports it works.
+- Region and units: US, mg/dL. The owner is new to Android Studio: give click-by-click steps.
+- Not measured yet: battery use, and how much Wear OS delays updates overnight.
+- The graph and direction words (added 24 December 2026) were checked in an emulator at watch
+  size with a mock server, not yet on the watch or with real Dexcom data.
+- Automated tests are not in the project. The Share client was tested during
+  development against a mock server.
+
+## Preferences
+
+- Never add a co-author to any commit.
+
+## How it works
+
+Code is in `app/src/main/kotlin/dev/personal/glucoseglance/`.
+
+| File | Job |
+|---|---|
+| `ShareClient.kt` | Dexcom Share calls: account ID, session ID, last 3 hours of readings |
+| `GlucoseRepository.kt` | Sign-in, refresh, session renewal, throttling |
+| `AlarmReceiver.kt` | `AlarmReceiver` and `Schedule`: exact alarm about 20 s after each reading is due |
+| `GlucoseComplicationService.kt` | SHORT_TEXT, LONG_TEXT and RANGED_VALUE complications |
+| `MainActivity.kt` | Sign-in screen and current reading, direction and graph, plain Android views |
+| `GraphView.kt` | 3-hour graph in the app, drawn on a Canvas. Band is 70-180 mg/dL |
+| `Store.kt` | Storage encrypted with an Android Keystore key |
+| `Reading.kt` | Reading model, trend arrows, staleness rule |
+
+Versions: AGP 9.0.1 (built-in Kotlin, no separate plugin), Gradle 9.1.0, compileSdk 36,
+targetSdk 35, minSdk 33, watchface-complications-data-source-ktx 1.3.0.
+
+## Rules to keep
+
+- Never show a reading 15 minutes old or older as current. The complication timeline
+  switches to `---` by itself, even if the app isn't running.
+- The graph must not highlight an old reading or draw a line across missing ones.
+- If Dexcom rejects the sign-in, erase it and stop. Retrying could lock the account.
+- Never log, commit or ask for the Dexcom password. It is typed only on the watch.
+- Not a medical device. Keep the treatment warning, and don't present any vibration
+  feature as a replacement for Dexcom's own alerts.
+- Dexcom Share is unofficial and may change. The official API is delayed by 1 hour in the US.
+
+## Ideas discussed, not started
+
+- Graph on the watch face (the app itself has one)
+- High/low vibration
+- Checking every 10 minutes, all day or only overnight, to save battery
+
+Open source alternatives discussed: GlucoDataHandler, GlucoWatch, xDrip+, Juggluco.

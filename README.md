@@ -2,8 +2,20 @@
 
 Shows your latest Dexcom reading, trend arrow and its age on a Pixel Watch watch face.
 
+<p align="center">
+  <img src="docs/screenshots/steady.png" width="190" alt="118 with a flat arrow, steady, and a 3-hour graph">
+  <img src="docs/screenshots/going-up.png" width="190" alt="149 with a slanted up arrow, going up, and a 3-hour graph">
+  <img src="docs/screenshots/going-up-quickly.png" width="190" alt="214 with two up arrows, going up quickly, and a 3-hour graph">
+  <img src="docs/screenshots/going-down.png" width="190" alt="124 with a slanted down arrow, going down, and a 3-hour graph">
+</p>
+<p align="center"><em>The app at watch size, with example readings</em></p>
+
 **Not a medical device.** Keep the Dexcom app and its alerts on, and check it before
 any treatment decision. This app has no alarms.
+
+**Not affiliated with Dexcom.** GlucoGlance is an independent personal project. It is not made,
+endorsed or supported by Dexcom, Inc., so please don't contact Dexcom for help with it. Dexcom is a
+trademark of Dexcom, Inc.
 
 ## Install it
 

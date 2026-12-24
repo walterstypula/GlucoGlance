@@ -6,9 +6,13 @@ and puts it on your watch.
 **GlucoGlance is not a medical device.** Keep the Dexcom app and its alerts on, and check it
 before any treatment decision.
 
+**Not affiliated with Dexcom.** This is an independent project, not made, endorsed or supported by
+Dexcom, Inc.
+
 ## What you need
 
-- A Wear OS watch with Android 13 (Wear OS 4) or newer. It has only been used on a Pixel Watch.
+- A Wear OS watch with Android 13 (Wear OS 4) or newer. Verified to work on a
+  Pixel Watch 5. Other watches are untested.
 - Your own Dexcom username and password (US account). In the Dexcom app, turn on **Share** and
   invite at least one follower.
 - A Windows, Mac or Linux computer with about 3 GB of free space, on the same Wi-Fi as the

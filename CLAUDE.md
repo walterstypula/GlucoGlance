@@ -1,21 +1,24 @@
 # GlucoGlance: project notes
 
 Wear OS app for the owner's Pixel Watch 5. Shows the latest Dexcom reading, trend arrow
-and age as a watch-face complication. Personal use, sideloaded from Android Studio.
+and age as a watch-face complication. Personal use, sideloaded.
 See BUILDING.md for setup steps. Keep it short and written for people who have never programmed.
 
 ## Status (24 December 2026)
 
-- Builds in Android Studio on Windows and runs on the watch. The owner reports it works.
+- Verified by the owner on a Pixel Watch 5 on 24 December 2026, as GlucoGlance with the graph and
+  direction words. Builds with the install script or Android Studio on Windows.
 - Region and units: US, mg/dL. The owner is new to Android Studio: give click-by-click steps.
 - Not measured yet: battery use, and how much Wear OS delays updates overnight.
 - Renamed from Glucose Glance on 24 December 2026, including the application ID. The watch treats it
   as a new app: sign in again, add the complication again, and uninstall the old one.
-- The graph and direction words (added 24 December 2026) were checked in an emulator at watch
-  size with a mock server, not yet on the watch or with real Dexcom data.
+- Missing readings, old readings, LOW and HIGH were checked in an emulator at watch size with a mock
+  server.
 - The Windows script installed the app on the owner's watch on 24 December 2026. The watch was already
   paired, so the script's pairing step is untested. The Mac and Linux script was only tested in Git
   Bash on Windows.
+- Screenshots in `docs/screenshots/` use made-up readings from an emulator at watch size. The project is
+  public, so never publish screenshots of the owner's real readings.
 - Automated tests are not in the project. The Share client was tested during
   development against a mock server.
 
@@ -55,6 +58,7 @@ targetSdk 35, minSdk 33, watchface-complications-data-source-ktx 1.3.0.
 - Never log, commit or ask for the Dexcom password. It is typed only on the watch.
 - Not a medical device. Keep the treatment warning, and don't present any vibration
   feature as a replacement for Dexcom's own alerts.
+- Keep the "Not affiliated with Dexcom" statement in README.md and BUILDING.md.
 - Dexcom Share is unofficial and may change. The official API is delayed by 1 hour in the US.
 
 ## Ideas discussed, not started

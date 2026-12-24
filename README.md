@@ -5,50 +5,12 @@ Shows your latest Dexcom reading, trend arrow and its age on a Pixel Watch watch
 **Not a medical device.** Keep the Dexcom app and its alerts on, and check it before
 any treatment decision. This app has no alarms.
 
-## Before you start
+## Install it
 
-- In the Dexcom app, turn on **Share** and invite at least one follower.
-- You need your own Dexcom username and password (US account), not a follower's.
-- Install the latest [Android Studio](https://developer.android.com/studio).
+Download the project, then run one script. It builds the app and puts it on your watch, on Windows,
+Mac or Linux, without Android Studio: **[Install guide](BUILDING.md)**.
 
-## 1. Open the project
-
-1. Unzip the folder somewhere permanent.
-2. In Android Studio choose **Open** and pick the `GlucoGlance` folder.
-3. Wait for "Gradle sync" to finish. The first run downloads a lot. If it offers to
-   install a missing SDK, accept.
-
-## 2. Connect the watch
-
-The watch and computer must be on the same Wi-Fi network.
-
-1. Watch: **Settings > System > About > Versions**, then tap **Build number** seven times.
-2. Watch: **Settings > Developer options**. Turn on **ADB debugging**, then
-   **Wireless debugging**, and allow it on your network.
-3. Watch: open **Wireless debugging > Pair new device**. Leave the code on screen.
-4. Android Studio: **Device Manager > Pair Devices Using Wi-Fi > Pair using pairing code**.
-   Pick the watch and enter the code.
-
-If the watch doesn't appear, use the Terminal in Android Studio. `adb` is in the SDK's
-`platform-tools` folder:
-
-    adb pair IP:PAIRING_PORT      (from the "Pair new device" screen)
-    adb connect IP:PORT           (from the main Wireless debugging screen)
-
-## 3. Install and sign in
-
-1. Choose the watch in the device menu at the top and press the green **Run** button.
-2. On the watch, enter your Dexcom username and password and tap **Sign in**.
-3. Check that the number matches your Dexcom app.
-
-## 4. Add it to your watch face
-
-1. Touch and hold the watch face, tap the edit (pencil) button, and swipe to the
-   complications.
-2. Tap a slot and choose **GlucoGlance > Glucose**.
-
-Not every slot accepts it. Try another slot, or a face with larger ones.
-When it works, turn Wireless debugging off: it saves battery and is safer.
+To change the code, open the folder in [Android Studio](https://developer.android.com/studio).
 
 ## What you'll see
 

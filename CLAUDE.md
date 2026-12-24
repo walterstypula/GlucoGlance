@@ -2,7 +2,7 @@
 
 Wear OS app for the owner's Pixel Watch 5. Shows the latest Dexcom reading, trend arrow
 and age as a watch-face complication. Personal use, sideloaded from Android Studio.
-See README.md for setup steps.
+See BUILDING.md for setup steps. Keep it short and written for people who have never programmed.
 
 ## Status (24 December 2026)
 
@@ -13,6 +13,8 @@ See README.md for setup steps.
   as a new app: sign in again, add the complication again, and uninstall the old one.
 - The graph and direction words (added 24 December 2026) were checked in an emulator at watch
   size with a mock server, not yet on the watch or with real Dexcom data.
+- The Windows script was tested with an emulator standing in for the watch. The Mac and Linux script
+  was only tested in Git Bash on Windows. Pairing has not been tested with a real watch.
 - Automated tests are not in the project. The Share client was tested during
   development against a mock server.
 
@@ -34,6 +36,11 @@ Code is in `app/src/main/kotlin/dev/personal/glucoglance/`.
 | `GraphView.kt` | 3-hour graph in the app, drawn on a Canvas. Band is 70-180 mg/dL |
 | `Store.kt` | Storage encrypted with an Android Keystore key |
 | `Reading.kt` | Reading model, trend arrows, staleness rule |
+
+`install-windows.cmd` (runs `tools/install-windows.ps1`) and `install-mac-linux.sh` build the app and
+install it on the watch. They use Android Studio's tools if present, otherwise they download Java and
+adb to `.tools/`. Keep the two in step. They must ask before accepting Google's SDK license.
+If `compileSdk` changes, check that the license ID in both scripts still works.
 
 Versions: AGP 9.0.1 (built-in Kotlin, no separate plugin), Gradle 9.1.0, compileSdk 36,
 targetSdk 35, minSdk 33, watchface-complications-data-source-ktx 1.3.0.

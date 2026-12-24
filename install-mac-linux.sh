@@ -27,6 +27,20 @@ find_watch() {
     done
 }
 
+# A watch that's already paired connects by itself after a few seconds.
+wait_watch() { # seconds
+    i=0
+    while [ "$i" -lt "$1" ]; do
+        found=$(find_watch)
+        if [ -n "$found" ]; then
+            printf '%s\n' "$found"
+            return
+        fi
+        sleep 1
+        i=$((i + 1))
+    done
+}
+
 ask() { # question; the answer goes in $answer
     printf '%s: ' "$1"
     read -r answer || exit 1
@@ -100,29 +114,34 @@ echo "Built."
 
 printf '\n3 of 3: Installing on the watch\n'
 watch=$(find_watch)
-while [ -z "$watch" ]; do
+if [ -z "$watch" ]; then
     printf '\nOn the watch, open Settings > Developer options > Wireless debugging and turn it on.\n'
+    ask "Press Enter when it is on"
+    echo "Looking for your watch..."
+    watch=$(wait_watch 10)
+fi
+while [ -z "$watch" ]; do
+    printf "\nThe watch wasn't found by itself, so the script needs its address.\n"
     echo "First time on this computer? Tap 'Pair new device' and type what the watch shows."
     ask "Pairing address, like 192.168.1.25:37123 (already paired? just press Enter)"
     if [ -n "$answer" ]; then
         address=$answer
         ask "Pairing code"
         "$adb" pair "$address" "$answer" || true
-        sleep 5 # The watch often connects by itself after pairing.
-        watch=$(find_watch)
+        watch=$(wait_watch 5)
     fi
     if [ -z "$watch" ]; then
         printf '\nGo back to the main Wireless debugging screen. The number after the colon is different there.\n'
         ask "Address on that screen"
         if [ -n "$answer" ]; then
             "$adb" connect "$answer" || true
-            sleep 2
-            watch=$(find_watch)
+            watch=$(wait_watch 5)
         fi
     fi
     [ -n "$watch" ] || printf "\nNo watch found. Let's try again. Press Ctrl+C to stop.\n"
 done
 
+echo "Found your watch. Installing, which can take a minute..."
 "$adb" -s "$watch" install -r app/build/outputs/apk/debug/app-debug.apk || fail \
     "The install failed. If it says INSTALL_FAILED_UPDATE_INCOMPATIBLE, uninstall GlucoGlance from the watch and run this again."
 "$adb" -s "$watch" shell am start -n dev.personal.glucoglance/.MainActivity >/dev/null

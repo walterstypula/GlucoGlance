@@ -42,8 +42,8 @@ The script asks you for:
 
 1. **Google's license.** Read it at the link shown, then type `y` to accept. You're only asked
    once, and not at all if you have Android Studio.
-2. **The pairing address and code.** On the watch, open **Wireless debugging > Pair new device**
-   and type in what it shows.
+2. **The pairing address and code**, the first time you use this computer. On the watch, open
+   **Wireless debugging > Pair new device** and type in what it shows.
 3. **A second address**, if the watch doesn't connect by itself. It's on the main
    **Wireless debugging** screen, and the number after the colon is different.
 
@@ -62,7 +62,8 @@ The first run downloads the build tools and can take several minutes. It has wor
 ## Update later
 
 Download and unzip the project again, turn **Wireless debugging** back on, and run the script.
-If you've already paired the watch, press **Enter** at the pairing question. You stay signed in.
+It finds a watch you've already paired by itself. If it still asks for a pairing address, press
+**Enter** and type the address from the main **Wireless debugging** screen. You stay signed in.
 
 ## If something goes wrong
 

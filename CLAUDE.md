@@ -13,8 +13,9 @@ See BUILDING.md for setup steps. Keep it short and written for people who have n
   as a new app: sign in again, add the complication again, and uninstall the old one.
 - The graph and direction words (added 24 December 2026) were checked in an emulator at watch
   size with a mock server, not yet on the watch or with real Dexcom data.
-- The Windows script was tested with an emulator standing in for the watch. The Mac and Linux script
-  was only tested in Git Bash on Windows. Pairing has not been tested with a real watch.
+- The Windows script installed the app on the owner's watch on 24 December 2026. The watch was already
+  paired, so the script's pairing step is untested. The Mac and Linux script was only tested in Git
+  Bash on Windows.
 - Automated tests are not in the project. The Share client was tested during
   development against a mock server.
 

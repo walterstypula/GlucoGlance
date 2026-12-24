@@ -36,6 +36,15 @@ function Find-Watch {
     }
 }
 
+# A watch that's already paired connects by itself after a few seconds.
+function Wait-Watch($seconds) {
+    for ($i = 0; $i -lt $seconds; $i++) {
+        $found = Find-Watch
+        if ($found) { return $found }
+        Start-Sleep 1
+    }
+}
+
 try {
     Write-Host "`n1 of 3: Getting the build tools" -ForegroundColor Cyan
     # Use Android Studio's tools if it's installed. Otherwise download them to .tools.
@@ -72,28 +81,33 @@ try {
 
     Write-Host "`n3 of 3: Installing on the watch" -ForegroundColor Cyan
     $watch = Find-Watch
-    while (-not $watch) {
+    if (-not $watch) {
         Write-Host "`nOn the watch, open Settings > Developer options > Wireless debugging and turn it on."
+        Read-Host 'Press Enter when it is on' | Out-Null
+        Write-Host 'Looking for your watch...'
+        $watch = Wait-Watch 10
+    }
+    while (-not $watch) {
+        Write-Host "`nThe watch wasn't found by itself, so the script needs its address."
         Write-Host "First time on this computer? Tap 'Pair new device' and type what the watch shows."
         $address = (Read-Host "Pairing address, like 192.168.1.25:37123 (already paired? just press Enter)").Trim()
         if ($address) {
             $code = (Read-Host 'Pairing code').Trim()
             & $adb pair $address $code
-            Start-Sleep 5  # The watch often connects by itself after pairing.
-            $watch = Find-Watch
+            $watch = Wait-Watch 5
         }
         if (-not $watch) {
             Write-Host "`nGo back to the main Wireless debugging screen. The number after the colon is different there."
             $address = (Read-Host 'Address on that screen').Trim()
             if ($address) {
                 & $adb connect $address
-                Start-Sleep 2
-                $watch = Find-Watch
+                $watch = Wait-Watch 5
             }
         }
         if (-not $watch) { Write-Host "`nNo watch found. Let's try again. Press Ctrl+C to stop." -ForegroundColor Yellow }
     }
 
+    Write-Host 'Found your watch. Installing, which can take a minute...'
     & $adb -s $watch install -r app\build\outputs\apk\debug\app-debug.apk
     if ($LASTEXITCODE -ne 0) {
         Stop-Install ("The install failed. If it says INSTALL_FAILED_UPDATE_INCOMPATIBLE, uninstall " +

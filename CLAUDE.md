@@ -9,6 +9,8 @@ See BUILDING.md for setup steps. Keep it short and written for people who have n
 - Verified by the owner on a Pixel Watch 5 on 24 December 2026, as GlucoGlance with the graph and
   direction words. Builds with the install script or Android Studio on Windows.
 - Region and units: US, mg/dL. The owner is new to Android Studio: give click-by-click steps.
+- Watch face checked on Wear OS 6 in an emulator (Utility face). RANGED_VALUE deliberately has no age,
+  because small round slots drew it over the number. SHORT_TEXT and LONG_TEXT keep it.
 - Not measured yet: battery use, and how much Wear OS delays updates overnight.
 - Renamed from Glucose Glance on 24 December 2026, including the application ID. The watch treats it
   as a new app: sign in again, add the complication again, and uninstall the old one.

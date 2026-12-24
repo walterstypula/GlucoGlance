@@ -26,6 +26,11 @@ To change the code, open the folder in [Android Studio](https://developer.androi
 
 ## What you'll see
 
+<p align="center">
+  <img src="docs/screenshots/watch-face.png" width="220" alt="Watch face with 118 and a flat arrow above the time, taken 5 minutes ago">
+</p>
+<p align="center"><em>An example reading above the time: 118, steady, taken 5 minutes ago</em></p>
+
 | Watch face | Meaning |
 |---|---|
 | `123→` with `3m` | 123 mg/dL, steady, taken 3 minutes ago |
@@ -41,8 +46,8 @@ To change the code, open the folder in [Android Studio](https://developer.androi
 | `↓` or `↘` | Going down (`↘` is slower) |
 | `↓↓` | Going down quickly |
 
-Some faces hide the age. Tap the number to open the app, which shows the age, the direction in
-words and a graph of the last 3 hours. The shaded band is 70 to 180 mg/dL, the white dot is the
+Small round slots show only the number and arrow, and some faces hide the age too. Tap the number to
+open the app, which shows the age, the direction in words and a graph of the last 3 hours. The shaded band is 70 to 180 mg/dL, the white dot is the
 current reading, and a break in the line means readings are missing.
 
 ## Good to know

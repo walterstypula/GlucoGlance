@@ -89,11 +89,11 @@ class GlucoseComplicationService : SuspendingTimelineComplicationDataSourceServi
                     .setTapAction(openApp())
                     .build()
             ComplicationType.RANGED_VALUE ->
+                // No age here: small round slots draw it on top of the number.
                 RangedValueComplicationData.Builder(
                     (level ?: MIN).coerceIn(MIN, MAX), MIN, MAX, spoken,
                 )
                     .setText(text)
-                    .setTitle(title)
                     .setTapAction(openApp())
                     .build()
             else -> null
